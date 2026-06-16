@@ -1,5 +1,5 @@
 Package: cash
-Version: 1.0.2
+Version: 1.0.3
 Title: Discrete Choice and Competitive Reactions: End-to-End Simulation
 Authors@R: c(
     person("Jan H. R.", "Dressler", email = "jhrd13@tu-clausthal.de", role = c("aut", "cre", "cph")),
@@ -30,7 +30,8 @@ Description: Although discrete choice (choice-based conjoint) analysis has becom
 	partly draws from established packages concerned with discrete choice analysis. While its 
 	structure generally aims towards end-to-end simulation as well as simulation of competitive 
 	dynamics based on real data, all its key elements mentioned above may be of use independently 
-	of each other. A paper accompanying the package will be available and linked here shortly.
+	of each other. For implementation and application details, see Dressler et al. (2026) 
+	<doi:10.48550/arXiv.2606.15593>.
 NeedsCompilation: yes
-Packaged: 2026-06-04 01:49:13 UTC; jan_d
-Date/Publication: 2026-06-09 07:20:11 UTC
+Packaged: 2026-06-16 05:55:26 UTC; jan_d
+Date/Publication: 2026-06-16 06:50:27 UTC

@@ -65,6 +65,9 @@
 #'          
 #' @references
 #'   \itemize{
+#'     \item Dressler JHR, Kurz P, Steiner WJ (2026). “Discrete Choice and 
+#'           Competitive Reactions: End-to-End Simulation with the R Package 
+#'           cash.” \emph{arXiv preprint (Econometrics)}.
 #'     \item Dressler JHR, Kurz P, Steiner WJ (2025). “Computing Nash Equilibria 
 #'           for Product Design based on Hierarchical Bayesian Mixed Logit 
 #'           Models.” \emph{arXiv preprint (Econometrics)}.
@@ -482,9 +485,9 @@ C_choicedes=function(lvls="./B_levels.rds",
                 k=1
                 for(i in 1:nrow(dmd)){
                     rownames(dmd)[i]=paste0("set",j,".alt",k)
-                    if(i%%altstraining==0) j=j+1
+                    if(i%%altstest==0) j=j+1
                     k=k+1
-                    if(i%%altstraining==0) k=1
+                    if(i%%altstest==0) k=1
                 }
 
                 design[[1]]=as.matrix(dmd)
@@ -526,9 +529,9 @@ C_choicedes=function(lvls="./B_levels.rds",
                 k=1
                 for(i in 1:nrow(dmd)){
                     rownames(dmd)[i]=paste0("set",j,".alt",k)
-                    if(i%%altstraining==0) j=j+1
+                    if(i%%altstest==0) j=j+1
                     k=k+1
-                    if(i%%altstraining==0) k=1
+                    if(i%%altstest==0) k=1
                 }
                 design=list()
                 design[[1]]=as.matrix(dmd)
@@ -557,7 +560,7 @@ C_choicedes=function(lvls="./B_levels.rds",
             for(i in 1:resps){
                 for(j in k:(setstest*altstest*i)){
                     choiceidtest[j]=l
-                    if(j%%altstraining==0) l=l+1
+                    if(j%%altstest==0) l=l+1
                     if(j!=length(respondentidtest)){
                         if(respondentidtest[j+1]!=respondentidtest[j]){
                             l=1

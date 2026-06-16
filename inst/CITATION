@@ -1,0 +1,9 @@
+bibentry(
+  bibtype 	= "Article",
+  title 	= "Discrete Choice and Competitive Reactions: End-to-End Simulation with the {R} Package {cash}",
+  author 	= "Jan H. R. Dressler, Peter Kurz, Winfried J. Steiner",
+  journal 	= "arXiv preprint (Econometrics)",
+  year 		= "2026",
+  doi 		= "10.48550/arXiv.2606.15593",
+  header    = "To cite cash in publications use:"
+)

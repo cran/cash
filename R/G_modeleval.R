@@ -68,6 +68,9 @@
 #'          
 #' @references
 #'   \itemize{
+#'     \item Dressler JHR, Kurz P, Steiner WJ (2026). “Discrete Choice and 
+#'           Competitive Reactions: End-to-End Simulation with the R Package 
+#'           cash.” \emph{arXiv preprint (Econometrics)}.
 #'     \item Dressler JHR, Kurz P, Steiner WJ (2025). “Computing Nash Equilibria 
 #'           for Product Design based on Hierarchical Bayesian Mixed Logit 
 #'           Models.” \emph{arXiv preprint (Econometrics)}.
@@ -184,11 +187,11 @@ G_modeleval=function(experimental=FALSE,
         setstraining=trainingdesign$setstraining
         setstest=testdesign$setstest
     #extract respondent ID
-        respondentidtraining=trainingdesign$respondentid
-        respondentidtest=testdesign$respondentid
+        respondentidtraining=trainingdesign$respondentidtraining
+        respondentidtest=testdesign$respondentidtest
     #extract choice ID
-        choiceidtraining=trainingdesign$choiceid
-        choiceidtest=testdesign$choiceid
+        choiceidtraining=trainingdesign$choiceidtraining
+        choiceidtest=testdesign$choiceidtest
     #extract number of mcmc iterations
         mcmciterations=model$mcmciterations
     #extract indication which draws were kept
@@ -346,14 +349,16 @@ G_modeleval=function(experimental=FALSE,
                         #compute and save Gelman diagnostic for each parameter
                         #for each respondent (comparing within (artificial)
                         #chain variances and between (artificial) chain
-                        #variances)
-                            psrf=gelman.diag(chains,autoburnin=FALSE)
-                            #avoid error if tensor is copy of point estimates
-                                #(variances are zero)
-                                if(sum(is.nan(psrf$psrf[,2]))==0) psrf$psrf[,2]=NA
-                                if(is.null(psrf$mpsrf)) psrf$mpsrf=NA
-                            gelmanartificialpsrfupper[i,]=psrf$psrf[,2]
-                            gelmanartificialmpsrf[i]=psrf$mpsrf
+                        #variances), but avoid error if tensor is copy of point 
+                        #estimates (variances are zero)
+                            if(all.equal(subchain1,subchain2)!=TRUE){
+                                psrf=gelman.diag(chains,autoburnin=FALSE)
+                                gelmanartificialpsrfupper[i,]=psrf$psrf[,2]
+                                gelmanartificialmpsrf[i]=psrf$mpsrf
+                            }else{
+                                gelmanartificialpsrfupper[i,]=NA
+                                gelmanartificialmpsrf[i]=NA
+                            }
                     }
                     modelassessment[[z]]=gelmanartificialpsrfupper
                     names(modelassessment)[[z]]=
@@ -1107,7 +1112,7 @@ G_modeleval=function(experimental=FALSE,
                                           pvaluematrix)
                 names(normalitytestresults)=c("shapirowilkpbelowalpha",
                                               "kolmogorovsmirnovpbelowalpha",
-                                              "bothpbelowlalpha",
+                                              "bothpbelowalpha",
                                               "pvaluematrix")
                 modelassessment[[z]]=normalitytestresults
                 names(modelassessment)[[z]]="normality tests for draws"
@@ -1160,7 +1165,7 @@ G_modeleval=function(experimental=FALSE,
                                           pvaluematrix)
                 names(normalitytestresults)=c("shapirowilkpbelowalpha",
                                               "kolmogorovsmirnovpbelowalpha",
-                                              "bothpbelowlalpha",
+                                              "bothpbelowalpha",
                                               "pvaluematrix")
                 modelassessment[[z]]=normalitytestresults
                 names(modelassessment)[[z]]="normality tests for sim"
@@ -2934,7 +2939,7 @@ G_modeleval=function(experimental=FALSE,
                                           pvaluematrix)
                 names(normalitytestresults)=c("shapirowilkpbelowalpha",
                                               "kolmogorovsmirnovpbelowalpha",
-                                              "bothpbelowlalpha",
+                                              "bothpbelowalpha",
                                               "pvaluematrix")
                 modelassessment[[z]]=normalitytestresults
                 names(modelassessment)[[z]]="normality tests for point"

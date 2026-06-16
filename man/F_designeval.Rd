@@ -59,6 +59,9 @@ F_designeval(mcmciterations=1000)
 }
 \references{
 \itemize{
+    \item Dressler JHR, Kurz P, Steiner WJ (2026). “Discrete Choice and 
+          Competitive Reactions: End-to-End Simulation with the R Package 
+          cash.” \emph{arXiv preprint (Econometrics)}.
     \item Dressler JHR, Kurz P, Steiner WJ (2025). “Computing Nash Equilibria 
           for Product Design based on Hierarchical Bayesian Mixed Logit 
           Models.” \emph{arXiv preprint (Econometrics)}.
